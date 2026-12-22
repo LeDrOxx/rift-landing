@@ -1,7 +1,7 @@
 {
   "name": "Rift",
   "short_name": "Rift",
-  "description": "Code on your Mac from your phone.",
+  "description": "Code on your computer from your phone.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#0d0915",
