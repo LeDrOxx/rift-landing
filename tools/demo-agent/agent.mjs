@@ -259,6 +259,7 @@ const summary = (id) => allSessions.find((s) => s.id === id) ?? { ...shopSession
 // ------------------------------------------------------------------ per-phone connection
 
 let demoSettings = null;
+const demoTerms = new Set(); // terminals opened through the demo; the user's own stay hidden
 
 function overrideHello(up) {
   demoSettings ??= { ...(up.settings ?? {}), previewMode: 'both', permissionMode: 'default', notifications: true, autoHotReload: true };
@@ -335,6 +336,8 @@ class PhoneConn {
         const shift = now() - BUILT_AT;
         for (const commit of m.result.commits) if (typeof commit.ts === 'number') commit.ts += shift;
       }
+      if (c.method === 'term.open' && m.result?.id) demoTerms.add(m.result.id);
+      if (c.method === 'term.list' && Array.isArray(m.result)) m.result = m.result.filter((t) => demoTerms.has(t.id));
       return this.send({ ...m, id: c.phoneId });
     }
     if (m.method === 'event') {
@@ -390,6 +393,8 @@ class PhoneConn {
         return [{ id: 'demo-phone', name: 'iPhone', createdAt: now() - 30 * day, lastSeen: now() }];
       case 'session.list':
         return p.project === SHOP ? fresh(shopSessions) : p.project === HOME ? fresh(homeChats) : [];
+      case 'session.active': // every live session on the computer: never the real ones
+        return fresh(shopSessions.filter((s) => s.state === 'waiting'));
       case 'session.resumeLast':
         if (p.project === SHOP) return { ...summary('demo-promo'), pending: pending['demo-promo'] };
         return undefined;
