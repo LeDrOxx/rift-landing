@@ -399,7 +399,7 @@
             <img data-shot="preview" src="/assets/screens/browser.jpg" width="603" height="1310" loading="lazy" decoding="async" alt="Rift Browser preview of a local dev server at laptop size" />
           </div>
         </div>
-        <p class="cap" id="cap">Claude asks before it runs commands. Approve it from your phone.</p>
+        <p class="cap" id="cap">When Claude needs your OK, approve it from your phone.</p>
       </div>
     </div>
   </section>
@@ -648,7 +648,7 @@
       <div class="sec">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span><b>Local only</b><p>The agent listens on <code>127.0.0.1</code>. Your phone reaches it only through <code>tailscale serve</code> inside your tailnet, never Funnel.</p></span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span><b>Revocable device tokens</b><p>Each paired phone gets a random 256-bit token. Only its hash is stored, and you can revoke it any time.</p></span></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span><b>Approve before it runs</b><p>By default Claude asks before running tools, and you approve from your phone.</p></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span><b>You approve anything risky</b><p>By default, a safety check clears routine actions and Claude pauses for your OK on risky ones. Want more control? Switch to Ask before edits.</p></span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span><b>Folders you choose</b><p>Projects open only inside allowed folders, such as <code>~/Workspace</code>. Symlink escapes are blocked.</p></span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span><b>Biometric lock</b><p>The app asks for Face ID or your fingerprint when you open it.</p></span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span><b>Quiet notifications</b><p>Push notifications carry generic text only. No code, commands or file paths.</p></span></div>
@@ -768,7 +768,7 @@
 
 <script>
   var captions = {
-    chat: 'Claude asks before it runs commands. Approve it from your phone.',
+    chat: 'When Claude needs your OK, approve it from your phone.',
     terminal: 'Your own shell on your computer, with esc, tab, ctrl and arrow keys.',
     git: 'Branches, tags and merges in a live graph. Pull and push in one tap.',
     device: 'A live Android emulator on your computer, streamed to your phone. Touch works.',
