@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to use Claude Code from your phone: 3 ways | Rift Assistant</title>
+  <meta name="description" content="Three ways to use Claude Code on your computer from an iPhone or Android phone: Remote Control, SSH with Tailscale, and Rift. What each needs and when to pick it." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.riftassistant.com/claude-code-from-phone" />
+  <meta name="theme-color" content="#0d0915" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rift Assistant" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://www.riftassistant.com/claude-code-from-phone" />
+  <meta property="og:title" content="How to use Claude Code from your phone: 3 ways | Rift Assistant" />
+  <meta property="og:description" content="Three ways to use Claude Code on your computer from an iPhone or Android phone: Remote Control, SSH with Tailscale, and Rift. What each needs and when to pick it." />
+  <meta property="og:image" content="https://www.riftassistant.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Rift: code on your computer from your phone, with chat, terminal, git and live simulators" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to use Claude Code from your phone: 3 ways | Rift Assistant" />
+  <meta name="twitter:description" content="Three ways to use Claude Code on your computer from an iPhone or Android phone: Remote Control, SSH with Tailscale, and Rift. What each needs and when to pick it." />
+  <meta name="twitter:image" content="https://www.riftassistant.com/assets/og.png" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
+  <link rel="icon" type="image/png" sizes="256x256" href="/assets/icon-256.png" />
+  <link rel="apple-touch-icon" href="/assets/icon-256.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Rift Assistant",
+            "item": "https://www.riftassistant.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Claude Code from your phone",
+            "item": "https://www.riftassistant.com/claude-code-from-phone"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="/" class="logo"><img src="/assets/icon.svg" alt="" />Rift</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/setup">Setup guide</a>
+      <a href="/faq">FAQ</a>
+      <a href="/support">Support</a>
+    </nav>
+    <a href="mailto:mohamed@riftassistant.com?subject=Rift%20early%20access" class="btn btn-primary btn-sm">Get early access</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Guide</p>
+      <h1>How to use Claude Code from your phone</h1>
+      <p class="lede">There are three main ways to reach Claude Code on your own computer: Anthropic's Remote Control, SSH over Tailscale, and Rift. Here is what each one needs and when to pick it.</p>
+      <p class="updated">Last updated: December 24, 2026. Rift is our product.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <article class="prose">
+      <h2 id="short-answer">The short answer</h2>
+      <ul>
+        <li><strong>Pick Remote Control</strong> if you mainly want to continue a Claude conversation and have a paid Claude plan. It's made by Anthropic and works in the Claude app.</li>
+        <li><strong>Pick SSH with Tailscale</strong> if you're happy working in a plain terminal and want to use standard tools.</li>
+        <li><strong>Pick Rift</strong> if you also want to see and touch your running app: live iOS simulators, Android emulators and web previews, next to chat, a terminal and git.</li>
+      </ul>
+
+      <h2 id="compare">Side by side</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">Remote Control</th><th scope="col">SSH + Tailscale</th><th scope="col">Rift</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">On your phone</th><td>Claude app or a browser</td><td>An SSH app and Tailscale</td><td>Rift app and Tailscale</td></tr>
+            <tr><th scope="row">On your computer</th><td>Claude Code, left running</td><td>An SSH server, Tailscale and Claude Code</td><td>Rift Desktop, Tailscale and Claude Code</td></tr>
+            <tr><th scope="row">Claude sign-in</th><td>Paid Claude plan. API keys aren't supported</td><td>Whatever your Claude Code uses</td><td>Your own Claude Code login</td></tr>
+            <tr><th scope="row">What you work with</th><td>The Claude session, with a diff pane</td><td>A text terminal</td><td>Claude chat, terminal, git, simulators, emulators and web previews</td></tr>
+            <tr><th scope="row">Availability</th><td>Available</td><td>Available</td><td>Early access</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="remote-control">1. Remote Control, from Anthropic</h2>
+      <p>Run <code>claude remote-control</code> in your project, or type <code>/remote-control</code> in a session that's already open. Then open the session in the Claude app's Code tab or at claude.ai/code. Claude keeps running on your computer. See the <a href="https://code.claude.com/docs/en/remote-control" rel="noopener">official Remote Control docs</a> for plans and limits.</p>
+
+      <h2 id="ssh">2. SSH with Tailscale</h2>
+      <ol>
+        <li>Install Tailscale on your computer and phone, signed in to the same account.</li>
+        <li>Turn on an SSH server on your computer (on a Mac, <strong>Remote Login</strong> in System Settings).</li>
+        <li>Connect with an SSH app on your phone, start <code>tmux</code>, then run <code>claude</code>.</li>
+      </ol>
+      <p>With tmux, the session keeps going when your phone disconnects.</p>
+
+      <h2 id="rift">3. Rift</h2>
+      <p>Rift is a phone app plus a small agent on your Mac or Windows PC. It runs the Claude Code you already have, and your phone reaches it over your own Tailscale network, with no Rift servers in the middle.</p>
+      <ul>
+        <li><strong>Chat:</strong> send prompts, approve tools and answer Claude's questions.</li>
+        <li><strong>See your app:</strong> stream an iOS Simulator, Android emulator or web page, and control it by touch.</li>
+        <li><strong>Terminal and git:</strong> use your own shell, review diffs, branch, merge, rebase, commit and push.</li>
+        <li><strong>Editors:</strong> share the same live session with VS Code and JetBrains IDEs.</li>
+      </ul>
+      <p>iOS simulators need a Mac. Rift doesn't include Claude, so you use your own Claude Code setup.</p>
+      <p><a href="/setup" class="btn btn-primary btn-sm">Set up Rift</a></p>
+
+      <h2 id="awake">Does my computer have to stay on?</h2>
+      <p>Yes, for all three, because Claude Code runs on your computer. With Rift the screen can lock, but the computer must stay awake. If you want to work with your computer off, look at Claude Code's cloud sessions instead.</p>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="/" class="logo"><img src="/assets/icon.svg" alt="" />Rift</a>
+      <nav aria-label="Footer">
+        <a href="/#features">Features</a>
+        <a href="/#security">Security</a>
+        <a href="/setup">Setup guide</a>
+        <a href="/claude-code-from-phone">Claude Code from your phone</a>
+        <a href="/faq">FAQ</a>
+        <a href="/support">Support</a>
+        <a href="https://t.me/+Q_OYy5QShwtkYWI8" target="_blank" rel="noopener">Telegram</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+      <span>© 2026 Rift Assistant</span>
+    </div>
+    <p class="disclaimer">Rift is an independent product and is not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic. Claude Code is used under your own agreement with Anthropic. Tailscale is a trademark of Tailscale Inc.</p>
+  </div>
+</footer>
+</body>
+</html>

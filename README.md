@@ -12,12 +12,13 @@ Plain static HTML in `public/`, no build step. `cleanUrls` serves `privacy.html`
 |---|---|---|
 | `/` | `index.html` | Landing page (inline CSS) |
 | `/setup` | `setup.html` | Setup guide |
+| `/claude-code-from-phone` | `claude-code-from-phone.html` | Guide comparing ways to use Claude Code from a phone |
 | `/faq` | `faq.html` | Full FAQ, holds the `FAQPage` JSON-LD |
 | `/support` | `support.html` | Contact + troubleshooting (App Store Support URL) |
 | `/privacy` | `privacy.html` | Privacy Policy (store Privacy Policy URL) |
 | `/terms` | `terms.html` | Terms of Use |
 
-Content pages share `public/assets/site.css`. When you add a page, add it to `public/sitemap.xml` and the footer of every page.
+Content pages share `public/assets/site.css`. When you add a page, add it to `public/sitemap.xml`, `public/llms.txt` (the summary for AI tools) and the footer of every page. Keep product facts in `llms.txt` in step with the site.
 
 ## 🚀 Deployment (Vercel)
 

@@ -1,0 +1,29 @@
+# Rift Assistant
+
+> Rift Assistant (Rift for short) is a phone app plus a small agent on your computer. From an iPhone or Android phone, you can drive Claude Code running on your own Mac or Windows PC, use a real terminal and git, and see and control iOS simulators, Android emulators and web previews live, from any network.
+
+Key facts:
+
+- Category: developer tool, remote coding from a phone
+- Status: early access through Telegram. App Store and Google Play versions are coming soon.
+- Phone: iPhone and Android. Computer: macOS and Windows. iOS simulators need a Mac.
+- Editors: VS Code extension and JetBrains plugin (2025.1 and later), sharing the same live Claude session
+- Connection: the user's own Tailscale network. There are no Rift servers in the middle.
+- Claude is not included. Rift runs the Claude Code the user has installed and set up. Everything except chat works without it.
+- The computer must stay awake, but its screen can be locked.
+- The user chooses how much Claude can do without asking, and approves its requests from the phone.
+- Rift is independent and is not affiliated with or endorsed by Anthropic.
+- Not related to the RIFT online game, Oculus Rift, or other products named Rift.
+
+## Docs
+
+- [Home](https://www.riftassistant.com/): features, platforms, security and requirements
+- [Setup guide](https://www.riftassistant.com/setup): install, connect Tailscale and pair a phone
+- [Claude Code from your phone](https://www.riftassistant.com/claude-code-from-phone): Remote Control, SSH and Rift compared
+- [FAQ](https://www.riftassistant.com/faq): setup, security, devices and platforms
+- [Support](https://www.riftassistant.com/support): contact and troubleshooting
+
+## Optional
+
+- [Privacy Policy](https://www.riftassistant.com/privacy)
+- [Terms of Use](https://www.riftassistant.com/terms)
