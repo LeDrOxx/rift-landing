@@ -271,6 +271,10 @@
     .plat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     @media (max-width: 960px) { .plat { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 620px) { .plat { grid-template-columns: 1fr; } }
+    .editor { display: grid; grid-template-columns: 2.209fr 1fr; gap: 22px; margin-top: 40px; }
+    .editor .shot img { border-radius: 14px; }
+    .editor.even { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 760px) { .editor, .editor.even { grid-template-columns: 1fr; } }
     .tag { display: inline-block; font-family: var(--mono); font-size: 11px; color: var(--brand-2); margin-bottom: 10px; }
 
     /* Security */
@@ -608,6 +612,14 @@
           <h3>JetBrains plugin</h3>
           <p>The same chat inside JetBrains IDEs, 2025.1 and later. Android Studio needs a runtime with JCEF.</p>
         </div>
+      </div>
+      <div class="editor">
+        <figure class="shot"><img src="/assets/screens/vscode-chat.jpg" width="2000" height="1320" loading="lazy" decoding="async" alt="Rift chat beside the editor in VS Code, asking for approval before running a command" /><figcaption><b>In VS Code</b>The same session as your phone, beside your code.</figcaption></figure>
+        <figure class="shot"><img src="/assets/screens/vscode-diffs.jpg" width="1000" height="1458" loading="lazy" decoding="async" alt="Rift chat panel in VS Code showing Claude's edits as inline diffs" /><figcaption><b>Edits as diffs</b>Open any file from the chat.</figcaption></figure>
+      </div>
+      <div class="editor even">
+        <figure class="shot"><img src="/assets/screens/desktop-overview.jpg" width="1800" height="1107" loading="lazy" decoding="async" alt="Rift Desktop overview: the agent is running, with two clients connected" /><figcaption><b>Rift Desktop</b>The agent, your network and your phones at a glance.</figcaption></figure>
+        <figure class="shot"><img src="/assets/screens/desktop-setup.jpg" width="1800" height="1107" loading="lazy" decoding="async" alt="Rift Desktop setup: each step checks itself, from the agent to the phone connection" /><figcaption><b>Guided setup</b>Each step checks itself, with a button that does the work.</figcaption></figure>
       </div>
       <p style="color:var(--dim);font-size:14px;margin-top:22px">iOS simulators need a Mac. On Windows, Rift supports Android emulators and web previews.</p>
     </div>
