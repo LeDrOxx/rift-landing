@@ -5,7 +5,7 @@
 Key facts:
 
 - Category: developer tool, remote coding from a phone
-- Status: early access through Telegram. App Store and Google Play versions are coming soon.
+- Status: early access. Downloads: https://github.com/LeDrOxx/rift/releases/latest. App Store and Google Play versions are coming soon.
 - Phone: iPhone and Android. Computer: macOS and Windows. iOS simulators need a Mac.
 - Editors: VS Code extension and JetBrains plugin (2025.1 and later), sharing the same live Claude session
 - Connection: the user's own Tailscale network. There are no Rift servers in the middle.
