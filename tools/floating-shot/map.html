@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8">
+<!-- Backdrop for floating-chat.jpg: a made-up map with walking directions. window.png is the real
+     floating window, cropped from an emulator capture. Render at 360×808, scale 3. -->
+<style>
+  *{box-sizing:border-box} body{margin:0;width:360px;height:808px;overflow:hidden;position:relative;font-family:Roboto,Inter,system-ui,sans-serif;background:#e9eef0}
+  .map{position:absolute;inset:0}
+  .bar{position:absolute;left:0;right:0;top:0;height:46px;padding:15px 18px 0;color:#fff;font-size:13px;font-weight:500;display:flex;justify-content:space-between;background:#2f6f62}
+  .turn{position:absolute;left:0;right:0;top:46px;padding:8px 18px 16px;background:#2f6f62;color:#fff;border-radius:0 0 22px 22px;display:flex;gap:16px;align-items:center;box-shadow:0 4px 14px #0003}
+  .turn b{display:block;font-size:24px;line-height:1.15;font-weight:600}.turn span{font-size:15px;opacity:.85}
+  .then{position:absolute;left:14px;top:142px;background:#25594e;color:#fff;border-radius:12px;padding:7px 12px;font-size:13px;display:flex;gap:7px;align-items:center}
+  .sheet{position:absolute;left:0;right:0;bottom:0;height:128px;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -4px 16px #0002;padding:20px 20px 0;display:flex;justify-content:space-between}
+  .sheet b{font-size:25px;color:#25735f;font-weight:600;line-height:1.1;display:block}.sheet span{color:#5d676c;font-size:14.5px}
+  .end{height:44px;padding:0 24px;border-radius:22px;background:#c94a3f;color:#fff;font-weight:600;font-size:15px;display:grid;place-items:center}
+  .home{position:absolute;bottom:8px;left:126px;width:108px;height:4px;border-radius:2px;background:#30373a}
+  .pip{position:absolute;right:12px;bottom:142px;width:283px;border-radius:12px;box-shadow:0 8px 26px #0006,0 0 0 .5px #0005;display:block}
+  text{font:500 10.5px Roboto,Inter,sans-serif;fill:#6d7a80}
+</style>
+<svg class="map" viewBox="0 0 360 808">
+  <rect width="360" height="808" fill="#edf0ef"/>
+  <path d="M-10 250C70 270 90 330 60 400S10 520-10 540Z" fill="#a9d5e6"/>
+  <path d="M232 168h140v118H244Z" fill="#c5e3bf"/><path d="M-10 610l120 20 20 110H-10Z" fill="#c5e3bf"/>
+  <g fill="#dfe4e3"><rect x="112" y="196" width="40" height="34" rx="3"/><rect x="112" y="240" width="40" height="42" rx="3"/><rect x="100" y="322" width="54" height="36" rx="3"/><rect x="206" y="322" width="46" height="40" rx="3"/><rect x="262" y="322" width="80" height="26" rx="3"/><rect x="262" y="356" width="38" height="46" rx="3"/><rect x="308" y="356" width="42" height="46" rx="3"/><rect x="96" y="368" width="58" height="50" rx="3"/><rect x="206" y="372" width="46" height="34" rx="3"/></g>
+  <g fill="none" stroke-linecap="round"><g stroke="#d3d9da" stroke-width="17"><path d="M180 150V820M-10 304H370M80 430H370M80 560H370"/></g><g stroke="#fff" stroke-width="14"><path d="M180 150V820M-10 304H370M80 430H370M80 560H370"/></g>
+  <g stroke="#fff" stroke-width="7"><path d="M90 160V304M256 304V560M302 304V430M90 304C100 360 88 400 84 430M100 186H180"/></g></g>
+  <path d="M180 392V304H372" fill="none" stroke="#3d7be0" stroke-width="7" stroke-linecap="round" stroke-dasharray=".1 12"/>
+  <text x="268" y="230" fill="#4c8a52" style="fill:#4c8a52">Linden Park</text><text x="196" y="296">Cedar Avenue</text><text x="8" y="372" style="fill:#4a87a0">Mill Pond</text><text x="270" y="424">Orchard Street</text><text transform="translate(176 268) rotate(-90)">Station Rd</text>
+  <circle cx="180" cy="398" r="27" fill="#3d7be0" opacity=".18"/><path d="M180 366l13 20h-26Z" fill="#3d7be0" opacity=".55"/><circle cx="180" cy="398" r="11" fill="#fff"/><circle cx="180" cy="398" r="8" fill="#3d7be0"/>
+</svg>
+<div class="turn"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21v-8a4 4 0 0 1 4-4h9M14 4l5 5-5 5"/></svg><div><b>Cedar Avenue</b><span>Turn right in 80 m</span></div></div>
+<div class="bar"><span>9:41</span><svg width="42" height="14" viewBox="0 0 42 14" fill="#fff"><path d="M8 13 .8 4.6a11 11 0 0 1 14.4 0Z"/><rect x="21" y="2" width="18" height="10" rx="3"/><rect x="39.6" y="5" width="1.8" height="4" rx=".9"/></svg></div>
+<div class="then">Then <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 21v-8a4 4 0 0 0-4-4H5M10 4 5 9l5 5"/></svg></div>
+<img class="pip" src="window.png">
+<div class="sheet"><div><b>14 min</b><span>1.1 km walk · 9:55</span></div><div class="end">End</div></div><div class="home"></div>

@@ -1,5 +1,7 @@
 // Taps a simulator/emulator through the Rift agent: node tap.mjs <deviceId> x,y [x,y …]
-// (x and y are 0–1 of the screen). Also: "text:hello", "key:enter", "wait:800", "hold:x,y,ms", "drag:x1,y1,x2,y2".
+// (x and y are 0–1 of the screen). Also: "text:hello", "key:enter", "wait:800", "hold:x,y,ms", "drag:x1,y1,x2,y2",
+// "shot:/path/name.png" (stops the stream first, so the Dynamic Island isn't in the shot) and "open:rift://…".
+import { execFileSync } from 'node:child_process';
 import { WebSocket } from 'ws';
 const [deviceId, ...steps] = process.argv.slice(2);
 const ws = new WebSocket('ws://127.0.0.1:7979/ws');
@@ -10,13 +12,28 @@ const call = (method, params) => new Promise((res, rej) => {
   ws.send(JSON.stringify({ jsonrpc: '2.0', id, method, params }));
 });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+ws.setMaxListeners(0);
 ws.on('open', async () => {
   try {
     await call('hello', { protocolVersion: 1, token: 'demo' });
-    await call('stream.start', { deviceId, quality: 'balanced' });
-    await sleep(1500);
+    const start = async () => {
+      await call('stream.start', { deviceId, quality: 'balanced' });
+      await sleep(2500); // earlier taps can get lost
+    };
+    let streaming = false;
     for (const s of steps) {
       if (s.startsWith('wait:')) { await sleep(Number(s.slice(5))); continue; }
+      if (s.startsWith('shot:')) {
+        if (streaming) await call('stream.stop', {});
+        streaming = false;
+        await sleep(2500);
+        execFileSync('xcrun', ['simctl', 'io', deviceId, 'screenshot', s.slice(5)], { stdio: 'ignore' });
+        continue;
+      }
+      // Keeps whatever the app is streaming (its Preview tab), after a tap has handed it the stream.
+      if (s.startsWith('snap:')) { streaming = false; execFileSync('xcrun', ['simctl', 'io', deviceId, 'screenshot', s.slice(5)], { stdio: 'ignore' }); continue; }
+      if (s.startsWith('open:')) { execFileSync('xcrun', ['simctl', 'openurl', deviceId, s.slice(5)]); await sleep(2500); continue; }
+      if (!streaming) { await start(); streaming = true; }
       if (s.startsWith('text:')) { await call('stream.input', { event: { type: 'text', text: s.slice(5) } }); continue; }
       if (s.startsWith('key:')) { await call('stream.input', { event: { type: 'key', key: s.slice(4) } }); continue; }
       if (s.startsWith('drag:')) {

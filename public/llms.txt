@@ -7,6 +7,7 @@ Key facts:
 - Category: developer tool, remote coding from a phone
 - Status: early access. Downloads: https://github.com/LeDrOxx/rift/releases/latest. App Store and Google Play versions are coming soon.
 - Phone: iPhone and Android. Computer: macOS and Windows. iOS simulators need a Mac.
+- Features: chat with approvals and inline diffs, a floating chat window that follows Claude over other apps, full git (branches, graph, merge, rebase, stash), a real terminal, live simulators, emulators and web previews, one-tap scripts and computer controls (also from a home screen widget), and browsing the computer and downloading files.
 - Editors: VS Code extension and JetBrains plugin (2025.1 and later), sharing the same live Claude session
 - Connection: the user's own Tailscale network. There are no Rift servers in the middle.
 - Claude is not included. Rift runs the Claude Code the user has installed and set up. Everything except chat works without it.

@@ -83,11 +83,13 @@ const projects = [
   { path: join(HOME, 'Workspace', 'TravelLog'), name: 'TravelLog', kind: 'native', branch: 'release/2.3', dirty: false, lastOpened: now() - 3 * day, source: 'rift' },
 ];
 
-const sessionSettings = { model: 'opus', activeModel: 'claude-opus-5-5', effort: 'high', permissionMode: 'default' };
+const sessionSettings = { model: 'opus', activeModel: 'claude-opus-5-6', effort: 'high', permissionMode: 'default' };
 
 const shopSessions = [
   { id: 'demo-promo', title: 'Promo code field at checkout', state: 'waiting', updatedAt: now() - 1 * min },
   { id: 'demo-shipping', title: 'Free shipping banner', state: 'idle', updatedAt: now() - 2 * hour },
+  // Claude at work, for the floating chat window (Android; the iOS simulator has none).
+  { id: 'demo-working', title: 'Discount row on receipts', state: 'running', updatedAt: now() - 2 * day, hidden: true },
   { id: 'demo-a11y', title: 'Fix contrast on product cards', state: 'idle', updatedAt: now() - 1 * day },
 ].map((s) => ({ ...s, project: SHOP, origin: 'rift', createdAt: s.updatedAt - hour, settings: sessionSettings }));
 
@@ -174,6 +176,15 @@ const testPatch = {
 };
 
 const transcripts = {
+  'demo-working': [
+    { kind: 'user', text: 'Show the discount on the receipt too, and run the tests' },
+    { kind: 'assistant', text: "I'll reuse the discount from `totals()` so the receipt and the summary always match." },
+    { kind: 'tool', id: 'w1', name: 'Read', input: { file_path: f('src/checkout.js') }, output: '33 lines' },
+    { kind: 'tool', id: 'w2', name: 'Edit', input: { file_path: f('src/checkout.js') }, output: 'Updated src/checkout.js', patch: checkoutPatch },
+    { kind: 'tool', id: 'w3', name: 'Write', input: { file_path: f('test/checkout.test.js') }, output: 'Created test/checkout.test.js', patch: testPatch },
+    { kind: 'assistant', text: 'The receipt now has a **Discount** row. Running the tests.' },
+    { kind: 'tool', id: 'w4', name: 'Bash', input: { command: 'npm test', description: 'Run unit tests' } },
+  ],
   'demo-promo': [
     { kind: 'user', text: 'Add a promo code field to checkout. SAVE10 should take 10% off the subtotal, and show the discount in the summary.' },
     { kind: 'assistant', text: "I'll check how checkout totals work and whether there's already a promo lookup." },
@@ -216,6 +227,41 @@ const pending = {
   ],
 };
 
+// Computer controls and scripts. Never the user's own: nothing here runs anything.
+const action = (id, name, icon, rest) => ({ id, name, icon, pinned: true, widget: true, confirm: false, ...rest });
+const deployLog = ['$ ./scripts/deploy.sh staging', 'Building shop v1.2.0…', '✔ 3 tests passed', '✔ Bundle ready (184 KB)', 'Uploading 12 files…', '✔ Uploaded'];
+const deployPrompt = 'Switch staging to v1.2.0? [y/N] ';
+const actionsList = () => ({
+  actions: [
+    action('demo-deploy', 'Deploy staging', 'cloud-upload', { kind: 'script', script: './scripts/deploy.sh staging', cwd: SHOP, window: true, run: { state: 'running', startedAt: now() - 48_000, window: true, input: true, waiting: true } }),
+    action('demo-backup', 'Back up database', 'archive', { kind: 'script', script: 'pg_dump orders > ~/backups/orders.sql', window: false, run: { state: 'done', startedAt: now() - 3 * hour, endedAt: now() - 3 * hour + 21_000, exitCode: 0 } }),
+    action('demo-lock', 'Lock', 'lock', { kind: 'control', control: 'lock' }),
+    action('demo-display', 'Display off', 'monitor', { kind: 'control', control: 'displayOff' }),
+    action('demo-mute', 'Mute', 'volume-off', { kind: 'control', control: 'mute' }),
+    action('demo-clean', 'Clean build folders', 'trash', { kind: 'script', script: 'rm -rf build dist', cwd: SHOP, window: false, pinned: false, confirm: true }),
+    action('demo-restart', 'Restart', 'refresh', { kind: 'control', control: 'restart', pinned: false, widget: false, confirm: true }),
+  ],
+  state: { muted: false, volume: 40, locked: true, displayOff: false },
+  controls: ['lock', 'displayOff', 'sleep', 'volume', 'volumeUp', 'volumeDown', 'mute', 'openApp', 'openUrl', 'restart', 'shutdown'],
+  shell: 'zsh',
+  shortcuts: true,
+  window: true,
+});
+
+// A made-up home folder for the computer's file browser.
+const dir = (name, kind) => ({ name, dir: true, ...(kind ? { kind } : {}) });
+const file = (name, size) => ({ name, dir: false, size });
+const homeTree = {
+  '': [dir('Desktop'), dir('Documents'), dir('Downloads'), dir('Pictures'), dir('Workspace'), file('notes.md', 2140)],
+  Downloads: [dir('fonts'), file('app-release.apk', 48_300_000), file('brand-guidelines.pdf', 6_420_000), file('demo-recording.mp4', 212_000_000), file('invoice-1042.pdf', 184_000), file('orders-export.csv', 1_260_000), file('product-photos.zip', 96_700_000)],
+  Workspace: [dir('fitness_app', 'flutter'), dir('orders-api', 'node'), dir('shop', 'web'), dir('TravelLog', 'native')],
+};
+function browseHome(path) {
+  const rel = path && path !== HOME ? path.slice(HOME.length + 1) : '';
+  const parent = rel ? (rel.includes('/') ? join(HOME, dirname(rel)) : HOME) : undefined;
+  return { path: join(HOME, rel), ...(parent ? { parent } : {}), entries: (homeTree[rel] ?? []).map((e) => ({ ...e, path: join(HOME, rel, e.name) })) };
+}
+
 // Screenshots show no plan name or plan usage (see README: Anthropic branding/auth policy).
 // Set DEMO_SHOW_PLAN=1 to bring them back for internal testing.
 const SHOW_PLAN = process.env.DEMO_SHOW_PLAN === '1';
@@ -231,9 +277,9 @@ const usage = () => (!SHOW_PLAN ? { available: false, windows: [], fetchedAt: no
 });
 
 const models = [
-  { value: 'default', displayName: 'Default (recommended)', description: 'Opus 5.5 for most tasks', resolvedModel: 'claude-opus-5-5', supportedEffortLevels: ['low', 'medium', 'high', 'xhigh', 'max'] },
-  { value: 'opus', displayName: 'Opus', description: 'Most capable for complex work', resolvedModel: 'claude-opus-5-5', supportedEffortLevels: ['low', 'medium', 'high', 'xhigh', 'max'] },
-  { value: 'sonnet', displayName: 'Sonnet', description: 'Fast and capable for everyday tasks', resolvedModel: 'claude-sonnet-5-5', supportedEffortLevels: ['low', 'medium', 'high'] },
+  { value: 'default', displayName: 'Default (recommended)', description: 'Opus 5.6 for most tasks', resolvedModel: 'claude-opus-5-6', supportedEffortLevels: ['low', 'medium', 'high', 'xhigh', 'max'] },
+  { value: 'opus', displayName: 'Opus', description: 'Most capable for complex work', resolvedModel: 'claude-opus-5-6', supportedEffortLevels: ['low', 'medium', 'high', 'xhigh', 'max'] },
+  { value: 'sonnet', displayName: 'Sonnet', description: 'Fast and capable for everyday tasks', resolvedModel: 'claude-sonnet-5-6', supportedEffortLevels: ['low', 'medium', 'high'] },
   { value: 'haiku', displayName: 'Haiku', description: 'Fastest for quick answers', resolvedModel: 'claude-haiku-5-5' },
 ];
 
@@ -255,6 +301,9 @@ const fresh = (list, ...keys) => list.map((x) => {
 });
 const isDemoSession = (id) => typeof id === 'string' && id.startsWith('demo-');
 const summary = (id) => allSessions.find((s) => s.id === id) ?? { ...shopSessions[0], id, title: 'New chat', state: 'idle' };
+
+// The opening reply carries the newest messages; these chats are short enough to send whole.
+const opened = (id) => ({ ...summary(id), transcript: { items: transcripts[id] ?? [], start: 0 }, pending: pending[id] ?? [] });
 
 // ------------------------------------------------------------------ per-phone connection
 
@@ -336,6 +385,7 @@ class PhoneConn {
         const shift = now() - BUILT_AT;
         for (const commit of m.result.commits) if (typeof commit.ts === 'number') commit.ts += shift;
       }
+      if (c.method === 'git.branches') for (const b of m.result?.branches ?? []) b.ts += now() - BUILT_AT;
       if (c.method === 'term.open' && m.result?.id) demoTerms.add(m.result.id);
       if (c.method === 'term.list' && Array.isArray(m.result)) m.result = m.result.filter((t) => demoTerms.has(t.id));
       return this.send({ ...m, id: c.phoneId });
@@ -343,7 +393,7 @@ class PhoneConn {
     if (m.method === 'event') {
       const ev = m.params ?? {};
       if (ev.sessionId) return; // real chats
-      if (['quota.state', 'usage.updated', 'settings.changed'].includes(ev.type)) return;
+      if (['quota.state', 'usage.updated', 'settings.changed', 'actions.changed', 'action.state', 'action.log', 'controls.state'].includes(ev.type)) return;
       if (ev.project && ev.project !== SHOP) return;
       return this.send(m);
     }
@@ -391,23 +441,37 @@ class PhoneConn {
         return demoSettings;
       case 'devices.paired':
         return [{ id: 'demo-phone', name: 'iPhone', createdAt: now() - 30 * day, lastSeen: now() }];
+      case 'actions.list':
+        return actionsList();
+      case 'actions.log':
+        return p.id === 'demo-deploy' ? { lines: deployLog, partial: deployPrompt } : { lines: [] };
+      case 'host.browse':
+        return browseHome(p.path);
+      case 'host.chunk': { // blank bytes, stopping part-way so a shot can show the progress
+        const f = homeTree[dirname(p.path).slice(HOME.length + 1)]?.find((e) => join(HOME, 'Downloads', e.name) === p.path);
+        if (!f) throw new Error('Not in the demo');
+        if (p.offset > f.size * 0.6) await new Promise((r) => setTimeout(r, 120_000));
+        return { name: f.name, mediaType: 'application/octet-stream', size: f.size, modified: 1, data: Buffer.alloc(Math.max(0, Math.min(p.length, f.size - p.offset))).toString('base64') };
+      }
       case 'session.list':
-        return p.project === SHOP ? fresh(shopSessions) : p.project === HOME ? fresh(homeChats) : [];
+        return p.project === SHOP ? fresh(shopSessions.filter((x) => !x.hidden)) : p.project === HOME ? fresh(homeChats) : [];
       case 'session.active': // every live session on the computer: never the real ones
         return fresh(shopSessions.filter((s) => s.state === 'waiting'));
       case 'session.resumeLast':
-        if (p.project === SHOP) return { ...summary('demo-promo'), pending: pending['demo-promo'] };
+        if (p.project === SHOP) return opened('demo-promo');
         return undefined;
       case 'session.start':
         if (p.project === SHOP || p.project === HOME) return { ...summary('demo-new'), id: `demo-new-${now()}`, project: p.project, title: undefined, state: 'idle' };
         return undefined;
     }
+    // Anything else here would act on, or show, the user's own computer.
+    if (method.startsWith('actions.') || method.startsWith('host.')) throw new Error('Not in the demo');
     if (!method.startsWith('session.') && !method.startsWith('permission.') && !method.startsWith('question.')) return undefined;
     const sid = p.id ?? p.sessionId;
     if (!isDemoSession(sid)) return undefined;
     switch (method) {
       case 'session.open':
-        return { ...summary(sid), pending: pending[sid] ?? [] };
+        return opened(sid);
       case 'session.transcript':
         return transcripts[sid] ?? [];
       case 'session.history':

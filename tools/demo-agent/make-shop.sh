@@ -239,6 +239,10 @@ git init -q --bare "$ORIGIN"
 git remote add origin "$ORIGIN"
 git push -q origin main v1.1.0 2>/dev/null
 git push -q -u origin feature/promo-codes 2>/dev/null
+# More for the branch list: one local branch, and one that is only on the remote.
+at() { git log --all --format=%H --grep="$1" -1; }
+git branch feature/free-shipping "$(at 'Free shipping threshold constant')"
+git push -q origin "$(at 'Tighten header on small screens'):refs/heads/fix/small-screens" 2>/dev/null
 
 # ---------------------------------------------------------------- uncommitted: the change Claude made
 cat > src/checkout.js <<'EOF'
